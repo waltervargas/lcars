@@ -61,8 +61,11 @@ mako reloads with `makoctl reload`.
 The portal target takes effect at the next screen share. Restart the service
 with `systemctl --user restart xdg-desktop-portal-wlr` to apply it at once.
 
-The herdr target adds `themes/lcars.json`. Pick it in Herdr's settings, or run
-`herdr-app do app.theme --name lcars`.
+The herdr target adds `themes/lcars.json` and sets `"theme": "lcars"` in
+`settings.json` (merged, not linked, since Herdr writes that file too; the old
+file is kept as a `.bak-<timestamp>`). Where Liberation Sans Narrow is
+installed it also sets `ui_font` to match the sway bar. An open Herdr window
+switches at once. Layouts with their own theme (Terminals, Herdr 98) keep it.
 
 The doom target only adds the theme file. To use it, set
 `(setq doom-theme 'doom-lcars)` in `config.el` and restart Emacs or run
