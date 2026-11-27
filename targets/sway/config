@@ -61,10 +61,10 @@ exec nm-applet --indicator
 exec mako
 exec wl-paste --watch cliphist store
 exec kanshi
-# Alternate horizontal and vertical splits from the window shape.
-# pipx install autotiling (not packaged for Ubuntu); ~/.local/bin is not on
-# sway's PATH, so use the full path.
-exec ~/.local/bin/autotiling
+# autotiling (alternating splits) is disabled: it wraps every focused window
+# in its own split container, so $mod+w / $mod+e change a one-window parent
+# and appear to do nothing. To re-enable: pipx install autotiling, then
+# exec ~/.local/bin/autotiling
 # On-screen bar for volume and brightness changes (wob)
 exec $scripts/osd.sh
 # Night light (wlsunset); location and temperatures are in the script
